@@ -6,7 +6,7 @@ use std::env;
 use timer::timer::Time;
 
 
-const FILE_PATH:&'static str = "~/study/studyTimes.json";
+const FILE_PATH:&'static str = "~/study/studyTimes.txt";
 
 fn main() {
 
@@ -28,9 +28,9 @@ fn main() {
 
     let file = fs::OpenOptions::new()
     .create(true)
-    .write(true)
+    .append(true)
     .open(path)
-    .expect("Failed to initialize the JSON file");
+    .expect("Failed to initialize the text file");
 
     match command.as_str()   {
         "start" => {
